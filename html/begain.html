@@ -1,0 +1,63 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alien Rift: Battle for Survival</title>
+<style>
+  @font-face {
+    font-family: 'Silver';
+    /* 注意路径里的空格和特殊字符，若文件名确实带空格，建议用引号包裹或者转义，这里更推荐改成无空格命名，示例保持你原本写法但需确保路径正确 */
+    src: url('./silver \(1\).ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  body {
+    margin: 2rem;
+    background-color: black;
+    font-family: 'Silver', sans-serif;
+    /* 调大字体大小，比如改成 20px，也可继续用 rem 单位，1rem 通常等于 16px，按需调整数值 */
+    font-size: 40px;
+    /* 字间距调整，letter-spacing 值越大间距越宽，可根据喜好微调，单位用 px 或 rem 都行 */
+    letter-spacing: 5px;
+    /* 文字颜色改成白色 */
+    color: white;
+    /* text-align: center; */
+  
+  }
+  .content{
+    margin:  auto;
+    margin-top: 50px;
+    height: 650px;
+    width: 1000px;
+    display: flex;
+    border: 3px solid white;
+    flex-direction: column; /* 让内容纵向排列 */
+    justify-content: center; /* 垂直方向居中 */
+    align-items: center; /* 水平方向再次确保居中 */
+    background: url('../images/游戏首页背景图.jpg') no-repeat center/cover;
+
+  }
+
+  .highlight {
+    font-size: 1.5rem;
+    /* 若 .highlight 也想改白色，加上 color: #fff; ，如果想和 body 区分开，按需调整 */
+    color: #111;
+  }
+  span{
+    margin-top:20px ;
+  }
+  span a {
+    text-decoration: none;
+    color: white;
+  }
+</style>
+</head>
+
+<body>
+  <div class="content">
+    <h1>Alien Rift: Battle for Survival</h1>
+    <span><a href="../html/brief.html">开始游戏</a></span>
+    <span><a href="">游戏帮助</a></span>
+  </div>
+  
+    
+</body>

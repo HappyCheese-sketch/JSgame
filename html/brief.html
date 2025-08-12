@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  body{
+    background-color: black;
+    margin: 2rem;
+    background-color: black;
+    font-family: 'Silver', sans-serif;
+    /* 调大字体大小，比如改成 20px，也可继续用 rem 单位，1rem 通常等于 16px，按需调整数值 */
+    font-size: 40px;
+    /* 字间距调整，letter-spacing 值越大间距越宽，可根据喜好微调，单位用 px 或 rem 都行 */
+    letter-spacing: 5px;
+    /* 文字颜色改成白色 */
+    color: white;
+    /* text-align: center; */
+  
+  
+  }
+  .content {
+    margin: auto;
+    margin-top: 50px;
+    border: 3px solid white;
+    width: 1000px;
+    height: 650px;
+    display: flex;
+    background-image: url(../images/简介背景.jpg);
+    background-position: center center;
+    flex-direction: column; /* 让内容纵向排列 */
+    justify-content: center; /* 垂直方向居中 */
+    align-items: center; /* 水平方向再次确保居中 */
+    background-size: cover;  
+    /* 禁止背景图重复平铺 */
+    background-repeat: no-repeat;  
+  }
+   .typewriter {
+      /* 使用衬线字体更有打字机感觉 */
+      line-height: 1.8;
+      text-indent: 2em; /* 结合之前的首行缩进需求 */
+      white-space: pre-wrap; /* 保留换行符 */
+      position: relative;
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    /* 光标闪烁效果 */
+    .typewriter::after {
+      content: "|";
+      position: absolute;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      from, to { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+  span{
+    text-indent: 2em;
+    margin-left: 10px;
+  }
+   button {
+    /* 绝对定位到右下角 */
+    position: absolute;
+    right: 300px;
+    bottom: 70px;
+    
+    /* 按钮样式优化 */
+    padding: 8px 18px;
+    font-size: 24px;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 2px solid white;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+</style>
+<body>
+  <div class="content">
+    <div class="typewriter" id="typewriterText"></div>
+    <button  id="skipBtn"2>跳过</button>
+
+  </div>
+  <script>
+    // 要显示的文本内容
+    const text = `新纪元37年，曙光大陆遭蚀影兽入侵，生灵涂炭。医者林枫因多次舍身护人，被守护者联盟的高明选中，获赠凝聚各族愿力的“共生卷轴”——此卷轴能在持有者为守护他人遇险时，借众人信念助其振作。
+      接过承载万千期盼的卷轴，看着身后同胞，林枫坚定表示会带着大家的信念前行。随后，她踏上征途，越来越多普通人自发加入，一场众志成城的抗争就此展开......`;
+
+    // 获取元素
+    const typewriterElement = document.getElementById('typewriterText');
+    let index = 0; // 当前显示的字符索引
+    const speed = 100; // 打字速度（毫秒/字）
+
+    // 逐字显示函数
+    function typeWriter() {
+      if (index < text.length) {
+        // 逐个添加字符
+        typewriterElement.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+    // 跳过按钮点击事件 - 替换为你的下一页URL
+      skipBtn.addEventListener('click', function () {
+        // 这里替换为你的下一页HTML文件名，例如"nextpage.html"
+        window.location.href = "nextpage.html";
+      });
+    // 开始打字效果
+    typeWriter();
+  </script>
+</body>
+</html>
